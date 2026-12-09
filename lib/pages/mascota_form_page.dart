@@ -53,8 +53,8 @@ class _Formulario extends StatefulWidget {
 }
 
 class _FormularioState extends State<_Formulario> {
-  static const _especies = ['Perro', 'Gato', 'Otro'];
-  static const _estados = ['Disponible', 'En Proceso', 'Adoptada'];
+  static const _especies = ['Perro', 'Gato', 'Otros'];
+  static const _estados = ['Disponible', 'En proceso', 'Adoptado'];
 
   final _clave = GlobalKey<FormState>();
   late final TextEditingController _nombre;

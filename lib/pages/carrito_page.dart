@@ -6,7 +6,8 @@ import '../bloc/carrito_event.dart';
 import '../bloc/carrito_state.dart';
 import '../models/item_carrito.dart';
 import '../utils/formato.dart';
-import '../widgets/confirmar.dart';
+import '../repositories/compra_repository.dart';
+import '../widgets/elegir_metodo_pago.dart';
 import '../widgets/foto_mascota.dart';
 import '../utils/colores.dart';
 
@@ -77,11 +78,12 @@ class CarritoPage extends StatelessWidget {
                           ? null
                           : () async {
                               final bloc = context.read<CarritoBloc>();
-                              final ok = await confirmar(context,
-                                  titulo: 'Confirmar compra',
-                                  mensaje: 'Vas a pagar ${moneda(estado.total)}. ¿Continuar?',
-                                  textoConfirmar: 'Pagar');
-                              if (ok) bloc.add(const CompraConfirmada());
+                              final repo = context.read<CompraRepository>();
+                              final metodo = await elegirMetodoPago(context, repo,
+                                  total: moneda(estado.total));
+                              if (metodo != null) {
+                                bloc.add(CompraConfirmada(metodoPagoId: metodo.id));
+                              }
                             },
                     ),
                     TextButton(

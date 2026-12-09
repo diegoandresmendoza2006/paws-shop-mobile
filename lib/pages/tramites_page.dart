@@ -7,7 +7,10 @@ import '../models/orden.dart';
 import '../models/solicitud_adopcion.dart';
 import '../repositories/compra_repository.dart';
 import '../repositories/solicitud_repository.dart';
+import '../services/api_service.dart';
 import '../utils/formato.dart';
+import '../widgets/confirmar.dart';
+import '../widgets/mostrar_aviso.dart';
 import '../widgets/boton_certificado.dart';
 import '../widgets/etiqueta_estado.dart';
 import '../widgets/lista_paginada.dart';
@@ -103,6 +106,26 @@ class _MisSolicitudes extends StatelessWidget {
 class _MisCompras extends StatelessWidget {
   const _MisCompras();
 
+  Future<void> _cancelar(BuildContext context, Orden o) async {
+    final repo = context.read<CompraRepository>();
+    final lista = context.read<ListaBloc<Orden>>();
+    final ok = await confirmar(context,
+        titulo: 'Cancelar pedido',
+        mensaje: 'El pedido #${o.id} se cancelará y los productos volverán a la tienda.',
+        textoConfirmar: 'Cancelar pedido',
+        peligroso: true);
+    if (!ok || !context.mounted) return;
+    try {
+      await repo.cancelar(o.id);
+      lista.add(const ListaIniciada(silenciosa: true));
+      if (context.mounted) mostrarTexto(context, 'Pedido #${o.id} cancelado');
+    } on ApiException catch (e) {
+      if (context.mounted) mostrarTexto(context, e.mensaje, esError: true);
+    } catch (_) {
+      if (context.mounted) mostrarTexto(context, 'No se pudo cancelar el pedido.', esError: true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ListaBloc<Orden>>(
@@ -115,19 +138,34 @@ class _MisCompras extends StatelessWidget {
         textoVacio: 'Aún no has hecho compras',
         construirItem: (context, o) => Card(
           margin: const EdgeInsets.only(bottom: 10),
-          child: ListTile(
-            leading: const Icon(Icons.receipt_long_outlined),
-            title: Text('Pedido #${o.id}'),
-            subtitle: Text(o.fecha == null ? '' : fechaHoraLegible(o.fecha!)),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(moneda(o.total), style: const TextStyle(fontWeight: FontWeight.w800)),
-                const SizedBox(height: 4),
-                EtiquetaEstado(estado: o.estadoPedido),
-              ],
-            ),
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text('Pedido #${o.id}'),
+                subtitle: Text(o.fecha == null ? '' : fechaHoraLegible(o.fecha!)),
+                trailing: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(moneda(o.total),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    EtiquetaEstado(estado: o.estadoPedido),
+                  ],
+                ),
+              ),
+              // Solo se puede cancelar mientras el pedido no haya sido enviado
+              if (o.estadoPedido == 'Pagada' || o.estadoPedido == 'Pendiente')
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.cancel_outlined),
+                    label: const Text('Cancelar pedido'),
+                    onPressed: () => _cancelar(context, o),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

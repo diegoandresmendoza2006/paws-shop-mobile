@@ -10,6 +10,7 @@ import '../bloc/favoritos_bloc.dart';
 import '../bloc/favoritos_event.dart';
 import '../bloc/favoritos_state.dart';
 import '../models/sesion.dart';
+import '../widgets/campana_notificaciones.dart';
 import '../widgets/confirmar.dart';
 import '../widgets/foto_perfil.dart';
 import '../widgets/mostrar_aviso.dart';
@@ -133,6 +134,7 @@ class _HomePageState extends State<HomePage> {
         ),
         title: Text(destinos[_indice].titulo),
         actions: [
+          const CampanaNotificaciones(),
           if (sesion.usuario.esUsuario)
             IconButton(
               tooltip: 'Mis favoritos',

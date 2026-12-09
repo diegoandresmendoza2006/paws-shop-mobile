@@ -27,5 +27,7 @@ class CarritoVaciado extends CarritoEvent {
 
 /// "Pagar": envía la compra al servidor.
 class CompraConfirmada extends CarritoEvent {
-  const CompraConfirmada();
+  /// Forma de pago elegida (1 = Efectivo, que es la primera de la tabla metodo_pago).
+  final int metodoPagoId;
+  const CompraConfirmada({this.metodoPagoId = 1});
 }

@@ -82,7 +82,7 @@ class DetalleMascotaPage extends StatelessWidget {
                   ),
                 if (esUsuario && !disponible)
                   Text(
-                    mascota.estadoAdopcion == 'Adoptada'
+                    mascota.estadoAdopcion == 'Adoptado'
                         ? '${mascota.nombre} ya encontró un hogar.'
                         : '${mascota.nombre} tiene un proceso de adopción en curso.',
                     textAlign: TextAlign.center,

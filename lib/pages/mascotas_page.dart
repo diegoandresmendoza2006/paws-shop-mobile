@@ -143,8 +143,8 @@ class _ContenidoState extends State<_Contenido> {
             opciones: const {
               'Todas': '',
               'Disponible': 'Disponible',
-              'En Proceso': 'En Proceso',
-              'Adoptada': 'Adoptada',
+              'En proceso': 'En proceso',
+              'Adoptado': 'Adoptado',
             },
             seleccion: _estado,
             alElegir: (v) {
@@ -238,7 +238,7 @@ class _TarjetaGestion extends StatelessWidget {
           ? 'Vas a eliminar a «${mascota.nombre}». Si tiene solicitudes de adopción, también se borrarán '
               'esas solicitudes y sus seguimientos. Esta acción no se puede deshacer.'
           : 'Vas a eliminar a «${mascota.nombre}». Esta acción no se puede deshacer. '
-              'Si ya tiene solicitudes de adopción, márcala como "Adoptada" para conservar el historial.',
+              'Si ya tiene solicitudes de adopción, márcala como "Adoptado" para conservar el historial.',
       textoConfirmar: 'Eliminar',
       peligroso: true,
     );

@@ -53,7 +53,7 @@ class _ContenidoState extends State<_Contenido> {
         FiltroChips(
           opciones: const {
             'Todas': '',
-            'En Revisión': 'En Revisión',
+            'Pendiente': 'Pendiente',
             'Aprobada': 'Aprobada',
             'Rechazada': 'Rechazada',
           },

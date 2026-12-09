@@ -63,7 +63,7 @@ class _ContenidoState extends State<_Contenido> {
       context,
       titulo: estado == 'Aprobada' ? 'Aprobar solicitud' : 'Rechazar solicitud',
       mensaje: estado == 'Aprobada'
-          ? 'La mascota quedará como "Adoptada" y las otras solicitudes pendientes de esa mascota se rechazarán.'
+          ? 'La mascota quedará como "Adoptado" y las otras solicitudes pendientes de esa mascota se rechazarán.'
           : 'La solicitud quedará rechazada y el adoptante verá tu mensaje.',
       textoConfirmar: estado == 'Aprobada' ? 'Aprobar' : 'Rechazar',
       peligroso: estado == 'Rechazada',

@@ -143,5 +143,5 @@ class SolicitudAdopcion {
         fechaRespuesta: fechaDeApi(j['fecha_respuesta']),
       );
 
-  bool get enRevision => estado == 'En Revisión';
+  bool get enRevision => estado == 'Pendiente';
 }

@@ -67,7 +67,7 @@ class CarritoBloc extends Bloc<CarritoEvent, CarritoState> {
     if (state.estaVacio || state.comprando) return;
     emit(state.copiarCon(comprando: true));
     try {
-      final orden = await _repositorio.comprar(state.items);
+      final orden = await _repositorio.comprar(state.items, metodoPagoId: e.metodoPagoId);
       emit(CarritoState(
           aviso: Aviso('¡Compra realizada! Pedido #${orden.id} por ${moneda(orden.total)}')));
     } on ApiException catch (ex) {

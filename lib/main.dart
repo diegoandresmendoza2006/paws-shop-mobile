@@ -15,6 +15,7 @@ import 'pages/seleccion_rol_page.dart';
 import 'repositories/admin_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/compra_repository.dart';
+import 'repositories/notificacion_repository.dart';
 import 'repositories/descarga_repository.dart';
 import 'repositories/tema_repository.dart';
 import 'bloc/tema_bloc.dart';
@@ -53,6 +54,7 @@ class _PawsShopAppState extends State<PawsShopApp> {
   late final ProductoRepository _productos = ProductoRepository(api: _api);
   late final FavoritoRepository _favoritos = FavoritoRepository(api: _api);
   late final CompraRepository _compras = CompraRepository(api: _api);
+  late final NotificacionRepository _notificaciones = NotificacionRepository(api: _api);
   late final SolicitudRepository _solicitudes = SolicitudRepository(api: _api);
   late final SeguimientoRepository _seguimientos = SeguimientoRepository(api: _api);
   late final AdminRepository _admin = AdminRepository(api: _api);
@@ -97,6 +99,7 @@ class _PawsShopAppState extends State<PawsShopApp> {
         RepositoryProvider<ProductoRepository>.value(value: _productos),
         RepositoryProvider<FavoritoRepository>.value(value: _favoritos),
         RepositoryProvider<CompraRepository>.value(value: _compras),
+        RepositoryProvider<NotificacionRepository>.value(value: _notificaciones),
         RepositoryProvider<SolicitudRepository>.value(value: _solicitudes),
         RepositoryProvider<SeguimientoRepository>.value(value: _seguimientos),
         RepositoryProvider<AdminRepository>.value(value: _admin),

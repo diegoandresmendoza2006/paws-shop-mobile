@@ -24,16 +24,19 @@ PaletaEstado _paletaClara(String estado) {
     case 'Excelente':
     case 'Bueno':
     case 'Pagada':
+    case 'Entregada':
     case 'INSERT':
       return const PaletaEstado(Color(0xFFE8F5E9), Color(0xFF1B5E20));
-    case 'En Proceso':
-    case 'En Revisión':
+    case 'En proceso':
+    case 'Pendiente':
     case 'Regular':
       return const PaletaEstado(Color(0xFFFFF3E0), Color(0xFFE65100));
-    case 'Adoptada':
+    case 'Adoptado':
+    case 'Enviada':
     case 'UPDATE':
       return const PaletaEstado(Color(0xFFE3F2FD), Color(0xFF0D47A1));
     case 'Rechazada':
+    case 'Cancelada':
     case 'Requiere atención':
     case 'DELETE':
       return const PaletaEstado(Color(0xFFFDECEA), Color(0xFFB71C1C));
@@ -42,7 +45,7 @@ PaletaEstado _paletaClara(String estado) {
   }
 }
 
-/// Píldora de color con el estado: "Disponible" (verde), "En Proceso" (naranja), "Adoptada" (azul)...
+/// Píldora de color con el estado: "Disponible" (verde), "En proceso" (naranja), "Adoptado" (azul)...
 class EtiquetaEstado extends StatelessWidget {
   final String estado;
   const EtiquetaEstado({super.key, required this.estado});

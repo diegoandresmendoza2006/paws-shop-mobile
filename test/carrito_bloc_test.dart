@@ -77,13 +77,14 @@ void main() {
     bloc.add(const ProductoAgregado(_croquetas));
     bloc.add(const ProductoAgregado(_croquetas));
     await _esperar();
-    bloc.add(const CompraConfirmada());
+    bloc.add(const CompraConfirmada(metodoPagoId: 2));
     await bloc.stream.firstWhere((s) => s.estaVacio && s.aviso != null);
     expect(recibida!.url.path, '/compras/');
     expect(jsonDecode(recibida!.body), {
       'items': [
         {'producto_id': 1, 'cantidad': 2}
-      ]
+      ],
+      'metodo_pago_id': 2,
     });
     expect(bloc.state.aviso!.texto, contains('#7'));
     await bloc.close();

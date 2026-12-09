@@ -1,4 +1,5 @@
 import '../models/item_carrito.dart';
+import '../models/metodo_pago.dart';
 import '../models/orden.dart';
 import '../models/pagina.dart';
 import '../services/api_service.dart';
@@ -10,13 +11,27 @@ class CompraRepository {
 
   CompraRepository({ApiService? api}) : _api = api ?? ApiService();
 
-  /// POST /compras/  -> descuenta el stock y devuelve la orden.
-  Future<Orden> comprar(List<ItemCarrito> items) async {
+  /// POST /compras/  -> el servidor llama al procedimiento almacenado: crea la orden, el pago y
+  /// descuenta el stock en una sola transacción (si algo falla no queda nada a medias).
+  Future<Orden> comprar(List<ItemCarrito> items, {int metodoPagoId = 1}) async {
     final json = await _api.postJson('/compras/', {
       'items': items
           .map((i) => {'producto_id': i.producto.id, 'cantidad': i.cantidad})
           .toList(),
+      'metodo_pago_id': metodoPagoId,
     }) as Map<String, dynamic>;
+    return Orden.fromJson(json);
+  }
+
+  /// GET /compras/metodos-pago
+  Future<List<MetodoPago>> metodosDePago() async {
+    final json = await _api.get('/compras/metodos-pago') as List<dynamic>;
+    return json.map((e) => MetodoPago.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  /// POST /compras/{id}/cancelar  -> el pedido pasa a "Cancelada" y el stock vuelve a la tienda.
+  Future<Orden> cancelar(int ordenId) async {
+    final json = await _api.postJson('/compras/$ordenId/cancelar', {}) as Map<String, dynamic>;
     return Orden.fromJson(json);
   }
 
