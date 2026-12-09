@@ -26,11 +26,12 @@ class AdminRepository {
     return json.map((e) => MesHistorial.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  /// GET /admin/auditoria (con búsqueda por usuario y filtro por acción)
+  /// GET /admin/auditoria (con búsqueda por usuario y filtros por acción y por tabla)
   Future<Pagina<RegistroAuditoria>> auditoria({
     required int pagina,
     String busqueda = '',
     String? accion,
+    String? tabla,
   }) async {
     final query = <String, String>{
       'pagina': '$pagina',
@@ -38,6 +39,7 @@ class AdminRepository {
     };
     if (busqueda.trim().isNotEmpty) query['buscar'] = busqueda.trim();
     if (accion != null && accion.isNotEmpty) query['accion'] = accion;
+    if (tabla != null && tabla.isNotEmpty) query['tabla'] = tabla;
     final r = await _api.getConTotal('/admin/auditoria', query: query);
     return Pagina.deLista(
         r.datos, r.total, pagina, ApiConfig.porPagina, RegistroAuditoria.fromJson);

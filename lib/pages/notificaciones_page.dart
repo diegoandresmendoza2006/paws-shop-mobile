@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,11 +20,20 @@ class _NotificacionesPageState extends State<NotificacionesPage> {
   late final NotificacionRepository _repo = context.read<NotificacionRepository>();
   List<Notificacion>? _lista;
   String? _error;
+  Timer? _reloj;
 
   @override
   void initState() {
     super.initState();
     _cargar();
+    // Mientras la pantalla está abierta, busca avisos nuevos cada 15 segundos.
+    _reloj = Timer.periodic(const Duration(seconds: 15), (_) => _cargar());
+  }
+
+  @override
+  void dispose() {
+    _reloj?.cancel();
+    super.dispose();
   }
 
   Future<void> _cargar() async {
@@ -34,7 +45,8 @@ class _NotificacionesPageState extends State<NotificacionesPage> {
         _error = null;
       });
     } catch (_) {
-      if (!mounted) return;
+      // Si ya había una lista en pantalla se conserva (un fallo momentáneo no la borra)
+      if (!mounted || _lista != null) return;
       setState(() => _error = 'No se pudieron cargar las notificaciones.');
     }
   }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,11 +17,20 @@ class CampanaNotificaciones extends StatefulWidget {
 class _CampanaNotificacionesState extends State<CampanaNotificaciones> {
   late final NotificacionRepository _repo = context.read<NotificacionRepository>();
   int _sinLeer = 0;
+  Timer? _reloj;
 
   @override
   void initState() {
     super.initState();
     _actualizar();
+    // Pregunta al servidor cada 20 segundos: así el número sube solo, sin salir y volver a entrar.
+    _reloj = Timer.periodic(const Duration(seconds: 20), (_) => _actualizar());
+  }
+
+  @override
+  void dispose() {
+    _reloj?.cancel();
+    super.dispose();
   }
 
   Future<void> _actualizar() async {
