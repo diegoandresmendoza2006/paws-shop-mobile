@@ -85,8 +85,6 @@ class _HomePageState extends State<HomePage> {
         _Destino('Productos', Icons.storefront_outlined, () => const ProductosGestionPage()),
         _Destino('Solicitudes', Icons.assignment_outlined, () => const SolicitudesPage(), refrescar: true),
         _Destino('Pedidos', Icons.local_shipping_outlined, () => const PedidosGestionPage(), refrescar: true),
-        _Destino('Seguim.', Icons.monitor_heart_outlined,
-            () => const SeguimientosPage(delPersonal: true), refrescar: true),
       ];
     }
     return [
@@ -266,6 +264,9 @@ class _MenuLateral extends StatelessWidget {
                       .push(MaterialPageRoute(builder: (_) => const FavoritosPage()));
                 },
               ),
+            if (u.esEncargado)
+              _Entrada(Icons.monitor_heart_outlined, 'Seguimientos',
+                  const SeguimientosPage(delPersonal: true)),
             if (u.esAdmin) ...[
               _Entrada(Icons.home_work_outlined, 'Refugios', const RefugiosPage()),
               _Entrada(Icons.badge_outlined, 'Encargados', const EncargadosPage()),
