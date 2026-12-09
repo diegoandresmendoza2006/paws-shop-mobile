@@ -69,7 +69,7 @@ void main() {
     final bloc = _bloc((r) async {
       recibida = r;
       return http.Response.bytes(
-        utf8.encode(jsonEncode({'id': 7, 'total': 20000, 'estado_pedido': 'Pagada'})),
+        utf8.encode(jsonEncode({'id': 7, 'total': 20000, 'estado_pedido': 'Pendiente'})),
         201,
         headers: {'content-type': 'application/json; charset=utf-8'},
       );

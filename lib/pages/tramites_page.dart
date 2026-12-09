@@ -111,7 +111,7 @@ class _MisCompras extends StatelessWidget {
     final lista = context.read<ListaBloc<Orden>>();
     final ok = await confirmar(context,
         titulo: 'Cancelar pedido',
-        mensaje: 'El pedido #${o.id} se cancelará y los productos volverán a la tienda.',
+        mensaje: 'El pedido #${o.id} aún no fue confirmado por la tienda. Se cancelará y los productos volverán al inventario.',
         textoConfirmar: 'Cancelar pedido',
         peligroso: true);
     if (!ok || !context.mounted) return;
@@ -155,8 +155,17 @@ class _MisCompras extends StatelessWidget {
                   ],
                 ),
               ),
-              // Solo se puede cancelar mientras el pedido no haya sido enviado
-              if (o.estadoPedido == 'Pagada' || o.estadoPedido == 'Pendiente')
+              if (o.estadoPedido == 'Pendiente')
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('Esperando que la tienda confirme tu pedido',
+                        style: Theme.of(context).textTheme.bodySmall),
+                  ),
+                ),
+              // Solo se puede cancelar mientras la tienda no lo haya confirmado
+              if (o.estadoPedido == 'Pendiente')
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(

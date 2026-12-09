@@ -1,6 +1,7 @@
 import '../models/item_carrito.dart';
 import '../models/metodo_pago.dart';
 import '../models/orden.dart';
+import '../models/orden_gestion.dart';
 import '../models/pagina.dart';
 import '../services/api_service.dart';
 import '../utils/api_config.dart';
@@ -33,6 +34,20 @@ class CompraRepository {
   Future<Orden> cancelar(int ordenId) async {
     final json = await _api.postJson('/compras/$ordenId/cancelar', {}) as Map<String, dynamic>;
     return Orden.fromJson(json);
+  }
+
+  /// GET /compras/gestion  (personal: pedidos de todos los clientes; [estado] vacío = todos)
+  Future<List<OrdenGestion>> paraGestionar({String estado = ''}) async {
+    final json = await _api.get('/compras/gestion',
+        query: estado.isEmpty ? null : {'estado': estado}) as List<dynamic>;
+    return json.map((e) => OrdenGestion.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  /// PATCH /compras/{id}/estado  (Pagada = confirmar, Enviada, Entregada, o Cancelada = rechazar)
+  Future<OrdenGestion> cambiarEstado(int ordenId, String estado) async {
+    final json = await _api.patchJson('/compras/$ordenId/estado', {'estado': estado})
+        as Map<String, dynamic>;
+    return OrdenGestion.fromJson(json);
   }
 
   /// GET /compras/mis

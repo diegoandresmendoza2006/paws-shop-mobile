@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/notificacion.dart';
 import '../repositories/notificacion_repository.dart';
+import '../services/api_service.dart';
 import '../utils/formato.dart';
 
 /// Los avisos de la persona: «Tu solicitud fue aprobada», «Tu pedido #12 fue enviado»...
@@ -28,10 +29,12 @@ class _NotificacionesPageState extends State<NotificacionesPage> {
     _cargar();
     // Mientras la pantalla está abierta, busca avisos nuevos cada 15 segundos.
     _reloj = Timer.periodic(const Duration(seconds: 15), (_) => _cargar());
+    ApiService.cambios.addListener(_cargar); // y al instante cuando esta persona hace una acción
   }
 
   @override
   void dispose() {
+    ApiService.cambios.removeListener(_cargar);
     _reloj?.cancel();
     super.dispose();
   }

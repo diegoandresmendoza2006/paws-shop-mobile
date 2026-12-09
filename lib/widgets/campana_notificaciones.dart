@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../pages/notificaciones_page.dart';
 import '../repositories/notificacion_repository.dart';
+import '../services/api_service.dart';
 
 /// Campanita de la barra superior con el número de avisos sin leer.
 class CampanaNotificaciones extends StatefulWidget {
@@ -14,7 +15,7 @@ class CampanaNotificaciones extends StatefulWidget {
   State<CampanaNotificaciones> createState() => _CampanaNotificacionesState();
 }
 
-class _CampanaNotificacionesState extends State<CampanaNotificaciones> {
+class _CampanaNotificacionesState extends State<CampanaNotificaciones> with WidgetsBindingObserver {
   late final NotificacionRepository _repo = context.read<NotificacionRepository>();
   int _sinLeer = 0;
   Timer? _reloj;
@@ -23,13 +24,24 @@ class _CampanaNotificacionesState extends State<CampanaNotificaciones> {
   void initState() {
     super.initState();
     _actualizar();
-    // Pregunta al servidor cada 20 segundos: así el número sube solo, sin salir y volver a entrar.
+    // 1) Cada 20 segundos: avisos que llegan de OTRAS personas (nuevo pedido, nueva solicitud...).
     _reloj = Timer.periodic(const Duration(seconds: 20), (_) => _actualizar());
+    // 2) Apenas esta persona hace cualquier acción (comprar, cancelar, aprobar...): al instante.
+    ApiService.cambios.addListener(_actualizar);
+    // 3) Cuando la app o la pestaña vuelve a primer plano.
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState estado) {
+    if (estado == AppLifecycleState.resumed) _actualizar();
   }
 
   @override
   void dispose() {
     _reloj?.cancel();
+    ApiService.cambios.removeListener(_actualizar);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../utils/api_config.dart';
@@ -27,6 +28,11 @@ class RespuestaApi {
 /// Pone el token, controla el tiempo de espera (30 s) y convierte los errores en mensajes legibles.
 class ApiService {
   final http.Client _client;
+
+  /// Sube de valor cada vez que la app hace algo que MODIFICA datos en el servidor (comprar, cancelar,
+  /// resolver una solicitud...). La campanita de notificaciones lo escucha y se actualiza al instante,
+  /// porque esas acciones suelen generar avisos (triggers de la base de datos).
+  static final ValueNotifier<int> cambios = ValueNotifier<int>(0);
 
   /// Token JWT de la sesión. Lo pone el AuthRepository al iniciar sesión.
   String? token;
@@ -139,6 +145,7 @@ class ApiService {
         datos = null;
       }
     }
+    if (metodo != 'GET') cambios.value++;
     final total = int.tryParse(respuesta.headers['x-total-count'] ?? '');
     return RespuestaApi(datos, total);
   }

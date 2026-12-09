@@ -25,6 +25,7 @@ import 'mascotas_page.dart';
 import 'panel_page.dart';
 import 'productos_gestion_page.dart';
 import 'refugios_page.dart';
+import 'pedidos_gestion_page.dart';
 import 'perfil_page.dart';
 import 'seguimientos_page.dart';
 import 'solicitudes_page.dart';
@@ -74,6 +75,7 @@ class _HomePageState extends State<HomePage> {
         _Destino('Panel', Icons.dashboard_outlined, () => const PanelPage(), refrescar: true),
         _Destino('Mascotas', Icons.pets, () => const MascotasPage(modo: ModoMascotas.gestion)),
         _Destino('Productos', Icons.storefront_outlined, () => const ProductosGestionPage()),
+        _Destino('Pedidos', Icons.local_shipping_outlined, () => const PedidosGestionPage(), refrescar: true),
         _Destino('Auditoría', Icons.fact_check_outlined, () => const AuditoriaPage(), refrescar: true),
       ];
     }
@@ -82,6 +84,7 @@ class _HomePageState extends State<HomePage> {
         _Destino('Mascotas', Icons.pets, () => const MascotasPage(modo: ModoMascotas.gestion)),
         _Destino('Productos', Icons.storefront_outlined, () => const ProductosGestionPage()),
         _Destino('Solicitudes', Icons.assignment_outlined, () => const SolicitudesPage(), refrescar: true),
+        _Destino('Pedidos', Icons.local_shipping_outlined, () => const PedidosGestionPage(), refrescar: true),
         _Destino('Seguim.', Icons.monitor_heart_outlined,
             () => const SeguimientosPage(delPersonal: true), refrescar: true),
       ];
